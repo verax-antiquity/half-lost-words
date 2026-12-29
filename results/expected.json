@@ -1,0 +1,176 @@
+{
+ "confirming test, as scored": {
+  "words": 1328,
+  "letters": 649,
+  "no_neighbours": 63.5,
+  "with_neighbours": 71.2,
+  "gain": [
+   7.8,
+   5.4,
+   10.2
+  ],
+  "sure": 691,
+  "sure_match": 96.5
+ },
+ "dull world: runs of 200 that pass": 0,
+ "confirming test, faulty words left out (the paper's headline)": {
+  "words": 1242,
+  "letters": 619,
+  "no_neighbours": 64.0,
+  "with_neighbours": 70.6,
+  "gain": [
+   6.6,
+   4.3,
+   9.0
+  ],
+  "sure": 635,
+  "sure_match": 96.5
+ },
+ "confirming test, mended": {
+  "words": 1242,
+  "letters": 619,
+  "no_neighbours": 63.8,
+  "with_neighbours": 70.8,
+  "gain": [
+   6.9,
+   4.6,
+   9.3
+  ],
+  "sure": 635,
+  "sure_match": 96.5
+ },
+ "without neighbours, 90% or more": [
+  339,
+  97.1
+ ],
+ "chances: words and share matched by band": [
+  [
+   161,
+   17
+  ],
+  [
+   189,
+   38
+  ],
+  [
+   103,
+   52
+  ],
+  [
+   94,
+   69
+  ],
+  [
+   60,
+   80
+  ],
+  [
+   97,
+   88
+  ],
+  [
+   538,
+   98
+  ]
+ ],
+ "with the first test's settings, gain (95%)": [
+  1.0,
+  -1.2,
+  3.4
+ ],
+ "no whole neighbour (95%)": {
+  "words": 3152,
+  "letters": 1328,
+  "no_neighbours": 68.2,
+  "with_neighbours": 68.2,
+  "gain": [
+   0.0,
+   -0.4,
+   0.4
+  ],
+  "sure": 1300,
+  "sure_match": 95.6
+ },
+ "a whole neighbour on one side (95%)": {
+  "words": 6391,
+  "letters": 1728,
+  "no_neighbours": 67.8,
+  "with_neighbours": 72.2,
+  "gain": [
+   4.4,
+   3.7,
+   5.1
+  ],
+  "sure": 3114,
+  "sure_match": 96.2
+ },
+ "words we damaged (95%)": {
+  "words": 2081,
+  "letters": 557,
+  "no_neighbours": 60.6,
+  "with_neighbours": 66.3,
+  "gain": [
+   5.7,
+   4.3,
+   7.0
+  ],
+  "sure": 1035,
+  "sure_match": 93.6
+ },
+ "confirming test, settings chosen again": {
+  "words": 1242,
+  "letters": 619,
+  "no_neighbours": 63.9,
+  "with_neighbours": 70.2,
+  "gain": [
+   6.3,
+   4.0,
+   8.6
+  ],
+  "sure": 593,
+  "sure_match": 96.6
+ },
+ "first test, as scored": {
+  "words": 1261,
+  "signs": 53.9,
+  "both": 64.1,
+  "gain": "0.102 (0.077 to 0.127)",
+  "sure": 339,
+  "sure_match": 97.9
+ },
+ "first test, mended": {
+  "words": 1206,
+  "signs": 54.0,
+  "both": 63.6,
+  "gain": "0.096 (0.070 to 0.123)",
+  "sure": 322,
+  "sure_match": 98.8
+ },
+ "five other kinds of text, mended: words, signs only, both": {
+  "assyrian_legal": [
+   258,
+   40.7,
+   57.4
+  ],
+  "assyrian_royal": [
+   1569,
+   51.8,
+   76.6
+  ],
+  "babylonian_royal": [
+   338,
+   57.7,
+   76.6
+  ],
+  "hellenistic_legal": [
+   1018,
+   12.6,
+   40.6
+  ],
+  "midbab_letters": [
+   502,
+   53.8,
+   73.3
+  ]
+ }
+}
