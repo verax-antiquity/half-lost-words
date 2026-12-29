@@ -19,12 +19,14 @@ python3 run_all.py main
 
 **Oracc changes.** The files used were downloaded on 21 to 23 December 2026. Their fingerprints are in `data/corpus_sha256.txt`. A newer copy may give slightly different figures.
 
+**The random draws are recorded, not repeated.** Which letters were for tuning, and which undamaged words we damaged and how, depended on the order of Python sets, which changes from run to run. The draws used are in `data/draws.json` (letter numbers, places and damage patterns; no text). Found while preparing this copy.
+
 ## What is here
 | Folder | Contents |
 |---|---|
 | `src/guesser/` | the model, the tests and every later check |
 | `src/cuneiload/` | the loader that reads Oracc's files |
-| `data/` | the list of Oracc projects, their fingerprints, and which cuneiform signs count as the same sign |
+| `data/` | the list of Oracc projects, their fingerprints, which cuneiform signs count as the same sign, and the draws made for the study |
 | `results/` | the paper's main figures, for comparison |
 | `records/` | the plans written before scoring, and the checks made on the paper |
 | `tests/` | small tests: `PYTHONPATH=src python3 -m pytest` |

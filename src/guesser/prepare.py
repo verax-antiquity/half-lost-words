@@ -1,5 +1,6 @@
 """From Oracc's files to the word lists every study starts from.
-    PYTHONPATH=src python3 -m guesser.prepare tables PROJECTS.txt CACHE TABLES | signs TABLES LABELS.json OUT.pkl | words TABLES DIR | split TABLES WORDS.pkl SIGNS.pkl DIR"""
+    PYTHONPATH=src python3 -m guesser.prepare tables PROJECTS.txt CACHE TABLES | signs TABLES LABELS.json OUT.pkl | words TABLES DIR | split DRAWS.json DIR
+draw_split shows how the letters were split; it is not run."""
 import collections, json, pathlib, pickle, sys
 import numpy as np, pandas as pd
 from guesser.model import BREAK, UNK
@@ -49,7 +50,12 @@ def words(T, d):
     g = pd.DataFrame(gaps, columns="t k i".split()); g["part"] = g.t.map(s).isin(tune).map({True: "tune", False: "test"}); print(g.groupby(["part", "k"]).agg(letters=("t", "nunique"), senders=("t", lambda x: x.map(s).nunique()))); print("letters", len(L), "vocabulary", len(words), "copies per letter", np.mean([len(v) - 1 for v in cop.values()]))
 
 
-def split(T, old, signs, out):
+def split(draws, out):
+    """The recorded split. Always this one: a new draw would open letters that are locked for another study."""
+    part = json.load(open(draws))["split"]; pickle.dump(dict(part=part), open(pathlib.Path(out) / "whole.pkl", "wb")); print("tuning letters", sum(v == "tune" for v in part.values()), "| locked letters", sum(v == "test" for v in part.values()))
+
+
+def draw_split(T, old, signs, out):
     """Which letters may be used for tuning, and which stay locked for another study (drawn by families of copies)."""
     out = pathlib.Path(out); P = pickle.load(open(old, "rb")); used = {t for t, _, _ in P["gaps"]}; from guesser.copies import runs
     w = pd.read_parquet(f"{T}/words.parquet", columns=["text_id", "word_index", "lemma", "damage", "language"]); w = w[w.language.fillna("").str.startswith("akk")].sort_values(["text_id", "word_index"], kind="stable")

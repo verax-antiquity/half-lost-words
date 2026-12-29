@@ -1,5 +1,5 @@
 """Half-lost words through the finding gates (records/gates.md). Post hoc, except that settings stay as frozen.
-    PYTHONPATH=src python3 -m guesser.breaks_gates fresh TABLES OLD_PREP WHOLE SIGNS OUT | build DIR OUT part | score DIR OUT_REAL OUT_FRESH"""
+    PYTHONPATH=src python3 -m guesser.breaks_gates fresh TABLES OLD_PREP WHOLE SIGNS OUT DRAWS | build DIR OUT part | score DIR OUT_REAL OUT_FRESH"""
 import os, pathlib, pickle, shutil, sys, tempfile
 from multiprocessing import Pool
 import numpy as np, pandas as pd
@@ -9,10 +9,10 @@ from guesser.breaks_score import band, context, guess
 from guesser.model import em
 
 
-def fresh(T, old, whole, signs, out):
+def fresh(T, old, whole, signs, out, draws):
     """Clean words from letters that supplied neither tuning words nor locked test letters, damaged in the shapes of real half-lost words."""
     out = pathlib.Path(out); out.mkdir(exist_ok=True); W = pickle.load(open(whole, "rb")); P = pickle.load(open(old, "rb")); used = set(W["part"]); W["part"] = {t: "tune" for t in P["letters"] if t not in used}
-    f = out / "whole_fresh.pkl"; pickle.dump({"part": W["part"]}, open(f, "wb")); breaks.prep(T, old, f, signs, out, 2400); Z = pickle.load(open(out / "breaks.pkl", "rb")); assert not {r[0] for r in Z["tune"]} & used; print("fresh clean words", len(Z["tune"]), "letters", len({r[0] for r in Z["tune"]}), "| none used for tuning or locked")
+    f = out / "whole_fresh.pkl"; pickle.dump({"part": W["part"]}, open(f, "wb")); breaks.prep(T, old, f, signs, out, draws, "fresh", 2400); Z = pickle.load(open(out / "breaks.pkl", "rb")); assert not {r[0] for r in Z["tune"]} & used; print("fresh clean words", len(Z["tune"]), "letters", len({r[0] for r in Z["tune"]}), "| none used for tuning or locked")
 
 
 def build(src, out, part):

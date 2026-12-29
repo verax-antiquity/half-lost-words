@@ -1,5 +1,5 @@
 """The simple guesser on real half-lost words (records/plan_first_test.md).
-    PYTHONPATH=src python3 -m guesser.breaks prep TABLES OLD_PREP.pkl WHOLE.pkl SIGNS.pkl DIR
+    PYTHONPATH=src python3 -m guesser.breaks prep TABLES OLD_PREP.pkl WHOLE.pkl SIGNS.pkl DIR DRAWS.json|new
     PYTHONPATH=src python3 -m guesser.breaks look DIR tune|test"""
 import collections, pathlib, pickle, sys
 from multiprocessing import Pool
@@ -11,9 +11,11 @@ SOFT = (.05, .2, .5)                     # the same for a damaged sign: choices 
 NAMES = ("PN", "GN", "DN", "SN", "EN", "RN", "TN", "WN")
 
 
-def prep(T, old, whole, signs, d, clean_words=900):
-    import pandas as pd
+def prep(T, old, whole, signs, d, draws, name="tuning", clean_words=900):
+    """draws: the recorded draws (data/draws.json), or "new" to draw afresh."""
+    import json, pandas as pd
     from guesser.copies import runs
+    X = None if draws == "new" else json.load(open(draws))[name]
     P, W = pickle.load(open(old, "rb")), pickle.load(open(whole, "rb")); words, letters = P["words"], set(P["letters"]); w = pd.read_parquet(f"{T}/words.parquet", columns=["text_id", "word_index", "lemma", "pos", "language", "form", "guideword"]); w = w[w.language.fillna("").str.startswith("akk")].sort_values(["text_id", "word_index"], kind="stable")
     s = pd.read_parquet(f"{T}/signs.parquet", columns=["text_id", "word_index", "sign_index", "utf8", "damage"]).sort_values(["text_id", "word_index", "sign_index"], kind="stable"); code = {"missing": 2, "damaged": 1}; G = collections.defaultdict(list)
     for t, i, u, m in zip(s.text_id, s.word_index, s.utf8.fillna(""), s.damage): G[t, i].append((u, code.get(m, 0)))
@@ -28,6 +30,7 @@ def prep(T, old, whole, signs, d, clean_words=900):
             n = y[i][4]; o = [v if n == 0 or j == i else BREAK for j, (v, _, _, _, n) in enumerate(y)]; stock = any(tuple(o[a:a + 6]) in P["stock"] for a in range(max(0, i - 5), i + 1)); r = (t, i, y[i][0], sg[t][i], stock)
             if 0 < n < len(sg[t][i]): hit.append(r)
             elif n == 0 and W["part"].get(t) == "tune" and all(m == 0 for _, m in sg[t][i]) and len(sg[t][i]) > 1: clean.append(r)
+    if X: place = {t: k for k, t in enumerate(X["order"])}; hit.sort(key=lambda r: (place[r[0]], r[1]))
     rng = np.random.default_rng(21); shape = collections.defaultdict(list)
     for r in hit: shape[len(r[3])].append(tuple(m for _, m in r[3]))
     real = np.array([len(r[3]) for r in hit]); size = collections.Counter(real); have = collections.defaultdict(list)
@@ -36,13 +39,14 @@ def prep(T, old, whole, signs, d, clean_words=900):
     for n in sorted(size):                                        # clean words, damaged in the same shapes and lengths as the real ones
         c = have[n]; k = min(len(c), round(clean_words * size[n] / len(hit)))
         for j in rng.permutation(len(c))[:k]: t, i, v, q, st = c[j]; m = shape[n][rng.integers(len(shape[n]))]; tune.append((t, i, v, tuple((u, b) for (u, _), b in zip(q, m)), st))
+    if X: at = {(r[0], r[1]): r for r in clean}; tune = [(t, i, at[t, i][2], tuple((u, int(b)) for (u, _), b in zip(at[t, i][3], m)), at[t, i][4]) for t, i, m in X["words"]]
     E = pickle.load(open(signs, "rb"))[1]; r8 = {t: set(runs(e, 8)) for t, (e, _) in E.items()}; need = {r[0] for r in hit + tune}; where = collections.defaultdict(set); cop = {t: {t} for t in need}
     for t in need:
         for x in r8.get(t, ()): where[x].add(t)
     for u, x in r8.items():
         for t, m in collections.Counter(j for y in x for j in where.get(y, ())).items():
             if m >= .2 * len(r8[t]): cop[t].add(u)
-    ids = sorted(need); fold = dict(zip(ids, rng.permutation(len(ids)) % FOLDS)); pickle.dump(dict(seq=dict(seq), signs=dict(sg), lem={t: lem[t] for t in need}, V=P["V"], letters=sorted(letters), ruler=P["ruler"], place=P["place"], copies=cop, fold=fold, test=hit, tune=tune), open(pathlib.Path(d) / "breaks.pkl", "wb"))
+    ids = sorted(need); fold = X["fold"] if X else dict(zip(ids, rng.permutation(len(ids)) % FOLDS)); assert set(fold) == set(ids); pickle.dump(dict(seq=dict(seq), signs=dict(sg), lem={t: lem[t] for t in need}, V=P["V"], letters=sorted(letters), ruler=P["ruler"], place=P["place"], copies=cop, fold=fold, test=hit, tune=tune), open(pathlib.Path(d) / "breaks.pkl", "wb"))
     print("half-lost words", len(hit), "in", len({r[0] for r in hit}), "letters; outside stock phrases", sum(not r[4] for r in hit), "| clean tuning words", len(tune), "in", len({r[0] for r in tune}), "letters")
 
 
@@ -115,7 +119,7 @@ def job(a):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "prep": prep(*sys.argv[2:7])
+    if sys.argv[1] == "prep": prep(*sys.argv[2:8])
     else:
         d, part = sys.argv[2:4]; o = pathlib.Path(d) / f"breaks_{part}.pkl"
         if part == "test" and o.exists(): sys.exit("The test has been built once already.")
