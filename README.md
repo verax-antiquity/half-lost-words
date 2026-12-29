@@ -21,7 +21,7 @@ python3 run_all.py main
 
 **The random draws are recorded, not repeated.** Which letters were for tuning, and which undamaged words we damaged and how, depended on the order of Python sets, which changes from run to run. The draws used are in `data/draws.json` (letter numbers, places and damage patterns; no text). Found while preparing this copy.
 
-**One word comes out differently, and that is expected.** Ties among rare words at the end of the model's short list also fell by set order. This copy fixes the order, so its reruns agree with each other, but on the mended texts one word of 1,242 differs from the run in the paper: 6.8 (4.6 to 9.2) against 6.9 (4.6 to 9.3). The same word moves from one band to the next in the table of chances (161 and 189 words become 160 and 190). So `figures` reports two entries of the main run as DIFFERENT. The planned test, and the headline of 6.6 taken from it, are the same word for word.
+**A few words come out differently, and that is expected.** Ties among rare words at the end of the model's short list also fell by set order. This copy fixes the order, so its reruns agree with each other, but on the mended texts one word of 1,242 differs from the run in the paper: 6.8 (4.6 to 9.2) against 6.9 (4.6 to 9.3). On the undamaged words we damaged, one of 2,081 differs. So a full run reports three entries as DIFFERENT (two for `main`), and in the supplement's fair comparisons and splits of small groups the gains move by at most 0.5 points. The planned tests, and the headline of 6.6, come out the same.
 
 ## What is here
 | Folder | Contents |

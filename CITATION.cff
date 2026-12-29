@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code for: What neighbouring words add to half-lost words in Akkadian letters"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Tyrie
+    given-names: "C. J."
+    affiliation: Verax Antiquity
+    orcid: "https://orcid.org/0009-0003-9218-1573"
+repository-code: "https://github.com/verax-antiquity/half-lost-words"
+license: MIT

@@ -1,5 +1,6 @@
 """Secondary checks of the confirming test, with the marks written down before scoring.   PYTHONPATH=src python3 -m guesser.breaks_confirm_more OUT"""
 import collections, pathlib, sys
+import json
 import numpy as np, pandas as pd
 from guesser.breaks_confirm import gain, load, say, table
 from guesser.model import UNK
@@ -12,7 +13,7 @@ def main(d):
     P = {k: table(d, k) for k in ("clean", "old", "none", "one") if (d / f"c_{k}.pkl").exists()}
     if "clean" in P: print(" words we damaged:"); line("clean (mark 3)", P["clean"])
     if "none" in P: print(" no whole neighbour (mark: within 1):"); line("none", P["none"])
-    print("\nNO MARKS"); line("main", D); s = D[D.none_p >= .9]; print("  without neighbours, 90%+:", len(s), round(s.none.mean(), 3)); line("letters with no scored clean words", D[~D.scored])
+    print("\nNO MARKS"); line("main", D); s = D[D.none_p >= .9]; print("  without neighbours, 90%+:", len(s), round(s.none.mean(), 3)); line("letters with no scored clean words", D[~D.scored]); draws = json.loads((pathlib.Path(__file__).parents[2] / "data/draws.json").read_text()); used = {x[0] for k in ("tuning", "fresh") for x in draws[k]["words"]}; line("  nor used for tuning, stock phrases included", D[~D.scored & ~D.t.isin(used)])
     if "old" in P: line("all 2,333", pd.concat([D, P["old"]]))
     if "one" in P: line("one side only", P["one"])
     two = collections.defaultdict(set)
