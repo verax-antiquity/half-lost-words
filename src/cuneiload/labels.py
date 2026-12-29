@@ -1,6 +1,6 @@
 """Text labels added on top of the catalogue.
 
-broad_genre: one shared genre list across Oracc projects (approved by the owner 2026-12-22; may be split further later).
+broad_genre: one shared genre list across Oracc projects.
 
 Oracc projects name genres differently. `broad_genre` maps each project's label to one of 11 broad genres.
 Where a text has no `genre`, the catalogue's `genres` field (used by e.g. aemw/ugarit, ccpo) is used instead.
@@ -58,7 +58,7 @@ def bilingual(words, texts=None):
 
 # ---------- places ----------
 # Oracc projects spell sites differently ("Kuyunjik (Nineveh)", "Nineveh (mod. Kuyunjik)", "Nineveh").
-# place_name() gives one name per site: the ancient name where known. Owner approved merging, 2026-12-22.
+# place_name() gives one name per site: the ancient name where known.
 PLACE_ALIASES = {
     "Nineveh": ["Kuyunjik (Nineveh)", "Nineveh (mod. Kuyunjik)", "Nineveh"],
     "Kalhu": ["Nimrud (Kalhu)", "Kalhu", "Nimrud"],

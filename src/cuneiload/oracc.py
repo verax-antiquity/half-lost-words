@@ -7,7 +7,7 @@ Sign types come from Oracc's own GDL markup in each word's `gdl` node:
   role=logo or an uppercase `s` value -> logogram; `v` -> syllabic;
   det=semantic -> determinative; det=phonetic -> phonetic complement;
   `n`/`r` -> number; broken `x` and anything else -> unknown.
-(Approved by the owner at gate 1, 2026-12-21.)
+(Checked against samples, 2026-12-21.)
 """
 import json, os, re, zipfile, argparse
 import pandas as pd
@@ -182,7 +182,7 @@ _TWICE = re.compile(r"edited twice in the SAA series: SAA (\d+) (\d+) \((\w+)\) 
 
 
 def drop_superseded(t):
-    """SAAo letters edited in two SAA volumes: keep the later edition (owner decision, gate 1).
+    """SAAo letters edited in two SAA volumes: keep the later edition.
     The earlier text keeps its texts row, with superseded_by set, but loses its words and signs
     when the later edition is loaded. Joins ('Join: ...') are different fragments, not duplicates."""
     texts = t["texts"]

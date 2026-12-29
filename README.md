@@ -1,1 +1,41 @@
-# half-lost-words
+# Half-lost words in Akkadian letters
+Code, plans and results for the preprint *What neighbouring words add to half-lost words in Akkadian letters* (C. J. Tyrie, Verax Antiquity, December 2026).
+
+A word on a clay tablet is often half there: some signs survive and the rest are lost. This study asks how much the whole words beside it add to the surviving signs, judged by how often a simple model agrees with the editor.
+
+**Main result:** first guesses match the editor 64.0% of the time without the neighbouring words and 70.6% with them, a gain of 6.6 points (97.5% interval 4.3 to 9.0; 1,242 words). Most of that is familiar phrasing. This is agreement with editors, not independent restoration. Not peer reviewed, and no Assyriologist has read it.
+
+## Run it
+Python 3.13 and 4 processor cores were used; about 10 GB of memory.
+
+```bash
+pip install -r requirements.txt
+```
+```bash
+python3 run_all.py main
+```
+
+`main` downloads about 340 MB from Oracc, then runs the first test and the confirming test, as scored and with the faulty words mended. `full` adds every other set of words, the five other kinds of text and the later checks, and takes several hours. Finished steps are skipped, so a run can be stopped and started again. At the end the figures are compared with `results/expected.json`.
+
+**Oracc changes.** The files used were downloaded on 21 to 23 December 2026. Their fingerprints are in `data/corpus_sha256.txt`. A newer copy may give slightly different figures.
+
+## What is here
+| Folder | Contents |
+|---|---|
+| `src/guesser/` | the model, the tests and every later check |
+| `src/cuneiload/` | the loader that reads Oracc's files |
+| `data/` | the list of Oracc projects, their fingerprints, and which cuneiform signs count as the same sign |
+| `results/` | the paper's main figures, for comparison |
+| `records/` | the plans written before scoring, and the checks made on the paper |
+| `tests/` | small tests: `PYTHONPATH=src python3 -m pytest` |
+
+Main files: `breaks_confirm.py` (the confirming test), `breaks.py` and `breaks_score.py` (the first test), `split_fix.py` (the mend for a fault found after scoring), `travel.py` (five other kinds of text), `figures.py` (the main figures).
+
+## AI use
+Claude (Anthropic) wrote the code and the records under the author's direction. DeepSeek and Gemini criticised drafts of the paper. None of this is peer review.
+
+## Licences
+- **Code:** MIT (`LICENSE`), except `src/cuneiload/`, which is Apache 2.0 (its own `LICENSE`).
+- **Records and results:** CC BY 4.0.
+- **The texts are not included.** They come from [Oracc](https://oracc.org), CC BY-SA 3.0.
+- The sign list matches Unicode signs to Borger's ABZ numbers, using the class list of the Electronic Babylonian Library's sign reader (github.com/ElectronicBabylonianLiterature/cuneiform-ocr).

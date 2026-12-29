@@ -19,6 +19,7 @@ def signs(T, labels, out):
 
 def words(T, d):
     """Every text as a list of dictionary words, the letters, their kings and places, stock phrases."""
+    d = pathlib.Path(d)
     t = pd.read_parquet(f"{T}/texts.parquet").drop_duplicates("text_id").set_index("text_id"); w = pd.read_parquet(f"{T}/words.parquet", columns=["text_id", "word_index", "lemma", "pos", "damage", "language"]); w = w[w.language.fillna("").str.startswith("akk")].sort_values(["text_id", "word_index"], kind="stable")
     words = {x: i + 2 for i, x in enumerate(sorted(w.lemma.dropna().unique()))}; w["i"] = w.lemma.map(words).fillna(UNK).astype(int); w.loc[w.damage == "missing", "i"] = BREAK
     seq = {k: g.tolist() for k, g in w.groupby("text_id").i}; ok = {k: ((g.damage == "none") & g.lemma.notna()).tolist() for k, g in w.groupby("text_id")}; pos = {k: g.fillna("").tolist() for k, g in w.groupby("text_id").pos}

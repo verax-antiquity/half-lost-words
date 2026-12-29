@@ -54,7 +54,7 @@ PLURAL_MARKERS = {"MEŠ", "HI.A", "HI", "A₂"}
 
 
 def features(cw, signs, texts=None):
-    """Per-word spelling features, each counted on its own (PLAN.md Step 3, owner 2026-12-22):
+    """Per-word spelling features, each counted on its own:
     number_sign   - a number sign used inside a word with other signs ({LU₂}03-šu₂, ŠU.2)
     digit_numeral - a number word (pos NU) written with number signs (01-en) rather than spelled (iš-ten₂)
     formula       - letter greeting words (bēlu / ardu / šulmu) written with a word-sign
