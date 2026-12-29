@@ -5,6 +5,8 @@ A word on a clay tablet is often half there: some signs survive and the rest are
 
 **Main result:** first guesses match the editor 64.0% of the time without the neighbouring words and 70.6% with them, a gain of 6.6 points (97.5% interval 4.3 to 9.0; 1,242 words). Most of that is familiar phrasing. This is agreement with editors, not independent restoration. Not peer reviewed, and no Assyriologist has read it.
 
+**Read the paper:** https://doi.org/10.5281/zenodo.25744096. **This code, archived:** https://doi.org/10.5281/zenodo.25744082. Both links open the newest version.
+
 ## Run it
 Python 3.13 and 4 processor cores were used; about 10 GB of memory.
 

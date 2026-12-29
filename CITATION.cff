@@ -3,6 +3,7 @@ message: "If you use this code, please cite it as below."
 title: "Code for: What neighbouring words add to half-lost words in Akkadian letters"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25744082
 authors:
   - family-names: Tyrie
     given-names: "C. J."
