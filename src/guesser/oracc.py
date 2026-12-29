@@ -3,7 +3,7 @@
 One row per dictionary word (a written word with two lemmas gives two rows with one word_ref; its signs go with the first).
 A tablet edited in two projects is kept once, from the project listed first that has words for it.
 A letter edited in two SAA volumes keeps only the later edition's words."""
-import json, os, re, shutil, socket, ssl, time, urllib.parse, urllib.request, zipfile
+import http.client, json, os, re, shutil, ssl, time, urllib.parse, urllib.request, zipfile
 import pandas as pd
 
 URL = "https://build-oracc.museum.upenn.edu/json/"
@@ -21,7 +21,10 @@ def _trust(host):
     from cryptography import x509
     from cryptography.hazmat.primitives.serialization import Encoding
     raw = ssl.create_default_context(); raw.check_hostname = False; raw.verify_mode = ssl.CERT_NONE
-    with socket.create_connection((host, 443), timeout=30) as s, raw.wrap_socket(s, server_hostname=host) as t: leaf = x509.load_der_x509_certificate(t.getpeercert(binary_form=True))
+    proxy = None if urllib.request.proxy_bypass(host) else urllib.parse.urlsplit(urllib.request.getproxies().get("https", "")).netloc.split("@")[-1]
+    c = http.client.HTTPSConnection(proxy or host, timeout=30, context=raw)
+    if proxy: c.set_tunnel(host, 443)
+    c.connect(); leaf = x509.load_der_x509_certificate(c.sock.getpeercert(binary_form=True)); c.close()
     good = ssl.create_default_context()
     try: import certifi; good.load_verify_locations(certifi.where())
     except ImportError: pass
