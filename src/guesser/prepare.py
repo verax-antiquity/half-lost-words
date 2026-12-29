@@ -9,8 +9,8 @@ SIZES, EDGE, FOLDS = (1, 3, 6), 6, 10
 
 
 def tables(projects, cache, T):
-    from cuneiload import oracc, schema
-    names = [x.strip() for x in open(projects) if x.strip()]; schema.to_parquet(oracc.load(names, cache=cache), T)
+    from guesser import oracc
+    names = [x.strip() for x in open(projects) if x.strip()]; oracc.save(oracc.load(names, cache), T)
 
 
 def signs(T, labels, out):
